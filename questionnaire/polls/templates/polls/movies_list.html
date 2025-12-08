@@ -1,0 +1,20 @@
+{% extends 'polls/base.html' %}
+{% block title %}Список фильмов{% endblock %}
+{% block header_title %}Список фильмов{% endblock %}
+
+{% block content %}
+<div class="movie-list">
+    {% for movie in movies %}
+        <div class="movie-card">
+            {% if movie.poster %}
+                <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+            {% endif %}
+            <h3>{{ movie.title }}</h3>
+            <p>{{ movie.genre }}</p>
+            <a href="{% url 'polls:movie_detail' movie.id %}">Подробнее</a>
+        </div>
+    {% empty %}
+        <p style="text-align:center; color:white; font-size:18px;">Фильмов пока нет.</p>
+    {% endfor %}
+</div>
+{% endblock %}

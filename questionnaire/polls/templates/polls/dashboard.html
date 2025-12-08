@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Панель управления</title>
+    <link rel="stylesheet" href="{% static 'polls/css/style.css' %}">
+</head>
+<body>
+    <div class="side-panel left"></div>
+    <div class="side-panel right"></div>
+
+    <header>
+        <h1 class="gradient-text text-shadow">Панель управления</h1>
+        <nav class="navigation">
+            <a href="{% url 'polls:index' %}">Главная</a>
+            <a href="{% url 'polls:movies_list' %}">Список фильмов</a>
+            <a href="{% url 'polls:add_movie' %}">Добавить фильм</a>
+            <a href="{% url 'polls:add_video' %}">Добавить видео</a>
+        </nav>
+    </header>
+
+    <div class="movie-detail">
+        <h2 class="gradient-text text-shadow">Управление контентом</h2>
+        <p>Здесь вы можете управлять фильмами, видео и комментариями.</p>
+        <ul>
+            <li><a href="{% url 'polls:movies_list' %}">Все фильмы</a></li>
+            <li><a href="{% url 'polls:add_movie' %}">Добавить фильм</a></li>
+            <li><a href="{% url 'polls:add_video' %}">Добавить видео</a></li>
+        </ul>
+    </div>
+</body>
+</html>

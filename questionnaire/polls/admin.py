@@ -1,29 +1,15 @@
-from .models import Choices, Question
 from django.contrib import admin
+from .models import Movie, Comment
 
+class MovieAdmin(admin.ModelAdmin):
+    list_display = ["title", "genre", "rating"]
+    search_fields = ["title", "genre"]
+    list_filter = ["genre"]
 
-class ChoiceInline(admin.TabularInline):
-    model = Choices
-    extra = 3
+class CommentAdmin(admin.ModelAdmin):
+    list_display = ["nickname", "movie", "rating", "created_at"]
+    search_fields = ["nickname", "text"]
+    list_filter = ["rating", "created_at"]
 
-class ChoiceAdmin(admin.ModelAdmin):
-    class ChoiceAdmin(admin.ModelAdmin):
-        list_display = ('question_text', 'Choice_text')
-
-admin.site.register(Choices,ChoiceAdmin)
-
-
-
-
-class QuestionAdmin(admin.ModelAdmin):
-    list_display = ["question_text", "pub_date", "was_published_recently"]
-    list_filter = ["pub_date"]
-    search_fields = ["question_text"]
-    fieldsets = [
-        (None, {"fields": ["question_text"]}),
-        ("Date information", {"fields": ["pub_date"], "classes": ["collapse"]}),
-    ]
-
-inlines = [ChoiceInline]
-
-admin.site.register(Question, QuestionAdmin)
+admin.site.register(Movie, MovieAdmin)
+admin.site.register(Comment, CommentAdmin)

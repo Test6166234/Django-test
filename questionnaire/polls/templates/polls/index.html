@@ -1,16 +1,38 @@
-
-
 {% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная - Мини-Кинотеатр</title>
+    <link rel="stylesheet" href="{% static 'polls/css/style.css' %}">
+</head>
+<body>
+    <div class="side-panel left"></div>
+    <div class="side-panel right"></div>
 
-<link rel="stylesheet" href="{% static 'polls/style.css' %}">
+    <header>
+        <h1 class="gradient-text text-shadow">Мини-Кинотеатр</h1>
+        <nav class="navigation">
+            <a href="{% url 'polls:index' %}">Главная</a>
+            <a href="{% url 'polls:movies_list' %}">Все фильмы</a>
+            <a href="{% url 'polls:add_movie' %}">Добавить фильм</a>
+        </nav>
+    </header>
 
-{% if latest_question_list %}
-    <ul>
-    {% for question in latest_question_list %}
-        <li><a href="{% url 'polls:detail' question.id %}">{{ question.question_text }}</a></li>
-    {% endfor %}
-    </ul>
-{% else %}
-    <p>No polls are available.</p>
-{% endif %}
-
+    <h2 class="gradient-text text-shadow">Популярные фильмы</h2>
+    <div class="movie-list">
+        {% for movie in movies %}
+            <div class="movie-card">
+                {% if movie.poster %}
+                    <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+                {% endif %}
+                <h3>{{ movie.title }}</h3>
+                <p>{{ movie.genre }}</p>
+                <a href="{% url 'polls:movie_detail' movie.id %}" class="btn-link">Подробнее</a>
+            </div>
+        {% empty %}
+            <p style="text-align:center; color:#FFD700; font-size:18px;">Фильмов пока нет.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

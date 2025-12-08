@@ -1,15 +1,14 @@
 from django.urls import path
-
 from . import views
 
-
-app_name = "polls"
+app_name = 'polls'
 
 urlpatterns = [
-    path("index/", views.index, name="index"),
-
-    path("<int:question_id>/", views.detail, name="detail"),
-
-    path("<int:question_id>/results/", views.results, name="results"),
-
-    path("<int:question_id>/vote/", views.vote, name="vote"),]
+    path('', views.index, name='index'),
+    path('movies/', views.movies_list, name='movies_list'),
+    path('movies/add/', views.add_movie, name='add_movie'),
+    path('movies/<int:movie_id>/delete/', views.delete_movie, name='delete_movie'),
+    path('movies/<int:movie_id>/', views.movie_detail, name='movie_detail'),
+    path('movies/<int:movie_id>/edit/', views.edit_movie, name='edit_movie'),
+    path('change-banner/', views.change_banner, name='change_banner'),
+]

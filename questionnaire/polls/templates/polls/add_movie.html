@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить фильм</title>
+    <link rel="stylesheet" href="{% static 'polls/css/style.css' %}">
+</head>
+<body>
+    <div class="side-panel left"></div>
+    <div class="side-panel right"></div>
+
+    <header>
+        <h1 class="gradient-text text-shadow">Добавить фильм</h1>
+        <nav class="navigation">
+            <a href="{% url 'polls:index' %}">Главная</a>
+            <a href="{% url 'polls:movies_list' %}">Список фильмов</a>
+        </nav>
+    </header>
+
+    <div class="movie-detail">
+        <form method="post">
+            {% csrf_token %}
+            {% if error %}
+                <p style="color:red;">{{ error }}</p>
+            {% endif %}
+            <input type="text" name="title" placeholder="Название фильма" required><br>
+            <input type="text" name="genre" placeholder="Жанр"><br>
+            <textarea name="description" placeholder="Описание"></textarea><br>
+            <input type="url" name="poster" placeholder="Ссылка на постер" required><br>
+            <input type="url" name="trailer" placeholder="Ссылка на трейлер" required><br>
+            <input type="url" name="movie_link" placeholder="Ссылка на фильм" required><br>
+            <button type="submit">Добавить фильм</button>
+        </form>
+    </div>
+</body>
+</html>

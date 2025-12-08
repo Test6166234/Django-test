@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список фильмов / Добавить фильм</title>
+    <link rel="stylesheet" href="{% static 'polls/css/style.css' %}">
+</head>
+<body>
+    <!-- Боковые панели -->
+    <div class="side-panel left"></div>
+    <div class="side-panel right"></div>
+
+    <!-- Заголовок -->
+    <h1 class="gradient-text text-shadow">Мини-Кинотеатр</h1>
+
+    <!-- Навигация -->
+    <div class="navigation">
+        <a href="{% url 'polls:index' %}">Главная</a>
+        <a href="{% url 'polls:add_movie' %}">Добавить фильм</a>
+        <a href="{% url 'polls:movies_list' %}">Список фильмов</a>
+    </div>
+
+    <!-- Форма добавления фильма -->
+    <div class="movie-detail">
+        <h2 class="gradient-text text-shadow">Добавить фильм</h2>
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="title" placeholder="Название фильма" required><br>
+            <input type="text" name="genre" placeholder="Жанр"><br>
+            <textarea name="description" placeholder="Описание"></textarea><br>
+            <input type="url" name="poster" placeholder="Ссылка на постер"><br>
+            <input type="url" name="trailer" placeholder="Ссылка на трейлер"><br>
+            <button type="submit">Добавить</button>
+        </form>
+        <a href="{% url 'polls:index' %}">Назад</a>
+    </div>
+
+    <!-- Список фильмов -->
+    <div id="moviesList" class="movie-list">
+        {% for movie in movies %}
+            <div class="movie-card">
+                {% if movie.poster %}
+                    <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+                {% endif %}
+                <h3>{{ movie.title }}</h3>
+                <p>{{ movie.genre }}</p>
+                <a href="{% url 'polls:movie_detail' movie.id %}">Подробнее</a>
+            </div>
+        {% empty %}
+            <p style="text-align:center; color:white; font-size:18px;">Фильмов пока нет.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

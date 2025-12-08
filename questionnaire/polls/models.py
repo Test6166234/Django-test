@@ -1,44 +1,24 @@
-from django.utils import timezone
 from django.db import models
-from django.forms import ChoiceField
-from django.contrib import admin
-import datetime
 
+class Movie(models.Model):
+    title = models.CharField(max_length=100)
+    genre = models.CharField(max_length=50, blank=True)
+    description = models.TextField(blank=True)
+    poster = models.URLField(blank=True)
+    trailer = models.URLField(blank=True)
+    movie_link = models.URLField(blank=True)
+    rating = models.FloatField(default=0)
 
-
-
-
-
-class Employees(models.Model):
-    name = models.CharField(max_length=50)
-    age = models.IntegerField()
-    position = models.CharField(max_length=100)
-    salary = models.CharField(max_length=50)
-
-
-class Question(models.Model):
-    question_text = models.CharField(max_length=200)
-    pub_date = models.DateTimeField("date published")
-    @admin.display(
-        boolean=True,
-        ordering="pub_date",
-        description="Published recently?",
-    )
-    def was_published_recently(self):
-        now = timezone.now()
-        return now - datetime.timedelta(days=1) <= self.pub_date <= now
     def __str__(self):
-        return self.question_text
+        return self.title
 
 
+class Comment(models.Model):
+    movie = models.ForeignKey(Movie, on_delete=models.CASCADE, related_name='comments')
+    nickname = models.CharField(max_length=50)
+    text = models.TextField(blank=True)
+    rating = models.IntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
 
-
-class Choices(models.Model):
-    question = models.ForeignKey(Question, on_delete=models.CASCADE)
-    choice_text = models.CharField(max_length=200)
-    votes = models.IntegerField(default=0)
-
-def __str__(self):
-    return self.name
-
-
+    def __str__(self):
+        return f"{self.nickname} - {self.movie.title}"

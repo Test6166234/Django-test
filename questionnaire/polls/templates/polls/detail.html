@@ -1,12 +1,38 @@
-<form action="{% url 'polls:vote' question.id %}" method="post">
-{% csrf_token %}
-<fieldset>
-    <legend><h1>{{ question.question_text }}</h1></legend>
-    {% if error_message %}<p><strong>{{ error_message }}</strong></p>{% endif %}
-    {% for choice in question.choice_set.all %}
-        <input type="radio" name="choice" id="choice{{ forloop.counter }}" value="{{ choice.id }}">
-        <label for="choice{{ forloop.counter }}">{{ choice.choice_text }}</label><br>
-    {% endfor %}
-</fieldset>
-<input type="submit" value="Vote">
-</form>
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ movie.title }}</title>
+    <link rel="stylesheet" href="{% static 'polls/css/style.css' %}">
+</head>
+<body>
+    <div class="side-panel left"></div>
+    <div class="side-panel right"></div>
+
+    <header>
+        <h1 class="gradient-text text-shadow">{{ movie.title }}</h1>
+        <nav class="navigation">
+            <a href="{% url 'polls:index' %}">Главная</a>
+            <a href="{% url 'polls:movies_list' %}">Список фильмов</a>
+            <a href="{% url 'polls:add_movie' %}">Добавить фильм</a>
+        </nav>
+    </header>
+
+    <div class="movie-detail">
+        {% if movie.poster %}
+            <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+        {% endif %}
+        <p><strong>Жанр:</strong> {{ movie.genre }}</p>
+        <p><strong>Описание:</strong> {{ movie.description }}</p>
+        {% if movie.trailer %}
+            <p><a href="{{ movie.trailer }}" target="_blank" class="btn-link">Смотреть трейлер</a></p>
+        {% endif %}
+        {% if movie.movie_link %}
+            <p><a href="{{ movie.movie_link }}" target="_blank" class="btn-link">Смотреть фильм</a></p>
+        {% endif %}
+        <p><strong>Рейтинг:</strong> {{ movie.rating }} / 10</p>
+        <a href="{% url 'polls:edit_movie' movie.id %}" class="btn-link">Редактировать фильм</a>
+    </div>
+</body>
+</html>
